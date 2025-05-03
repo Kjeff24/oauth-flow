@@ -1,5 +1,5 @@
 spring:
-  application.name: spring_oauth_server
+  application.name: oauth-server
   security:
     user:
       name: user
