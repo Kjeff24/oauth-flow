@@ -6,7 +6,7 @@ spring:
       client:
         provider:
           spring:
-            issuer-uri: http://localhost:8080
+            issuer-uri: ${AUTH_SERVER_HOST}
         registration:
           reg-client:
             provider: spring

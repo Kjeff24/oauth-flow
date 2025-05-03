@@ -4,6 +4,6 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8080
+          issuer-uri: ${AUTH_SERVER_HOST}
 server:
-  port: 8181
+  port: 8081

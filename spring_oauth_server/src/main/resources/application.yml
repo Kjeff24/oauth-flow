@@ -42,4 +42,6 @@ spring:
               refresh-token-time-to-live: 1d
               reuse-refresh-tokens: true
   config:
-    import: "optional:file:./*.env.properties"
+    import: optional:file:.env[.properties]
+server:
+  port: 8080
