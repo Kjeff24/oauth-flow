@@ -46,6 +46,36 @@ AUTH_SERVER_HOST=http://docker.host.internal:8080
 - Example: `http://127.0.0.1:8082/message`
   - With the example above, the user is redirected to the oauth server, after authentication, user is authorized to get resource from the resource server.
 
+### Authorization Code Flow
+1. Visit the client, [OAuth 2.0 Debugger](https://oauthdebugger.com/). Fill the forms with the following data (Authorize URI, Redirect URI, Client ID, and Scope), copy the Code Verifier, and send the request
+![OAuth2Debugger](oauth2debugger.png)
+2. You would be redirected to the authorization server to authenticate.
+![Authorization Server Page](auth-server-page.png)
+3. After success authentication, user is redirected back to the client (oauth2debugger) with the code
+![OAuth2DebuggerSuccess](oauthdebugger-success.png)
+4. Using the client id & secret as basic auth, code_verifier and code, send a request to the token endpoint to get access, refresh and id token:
+- Request
+```
+curl -L 'http://localhost:8080/oauth2/token' \
+-H 'Content-Type: application/x-www-form-urlencoded' \
+-H 'Authorization: Basic your-encoded-basic-auth=' \
+-d 'grant_type=authorization_code' \
+-d 'redirect_uri=https://oauthdebugger.com/debug' \
+-d 'code_verifier=your-code-verifier' \
+-d 'code=your-code'
+```
+- Response:
+```json
+{
+    "access_token": "access-token-here",
+    "refresh_token": "refresh-token-here",
+    "scope": "openid",
+    "id_token": "id-token-here",
+    "token_type": "Bearer",
+    "expires_in": 1799
+}
+```
+
 ## RESOURCES
 - [Authorization Server](https://docs.spring.io/spring-authorization-server/reference/overview.html)
 - [OAuth2 Login](https://docs.spring.io/spring-security/reference/reactive/oauth2/login/index.html)
