@@ -2,7 +2,7 @@
 OAuth 2.0 is an authorization framework that allows third-party applications to obtain limited access to a user's resources on another service without exposing their credentials (like passwords).
 
 ## WORKFLOW
-![Authorization Server Diagram](AuthorizationServer.png)
+![Authorization Server Diagram](assets/AuthorizationServer.png)
 
 ## [Authorization Server](https://docs.spring.io/spring-authorization-server/reference/overview.html)
 A Spring OAuth Server (Authorization Server) is responsible for handling OAuth 2.0 authentication and authorization processes in a Spring-based application.  
@@ -48,11 +48,11 @@ AUTH_SERVER_HOST=http://docker.host.internal:8080
 
 ### Authorization Code Flow
 1. Visit the client, [OAuth 2.0 Debugger](https://oauthdebugger.com/). Fill the forms with the following data (Authorize URI, Redirect URI, Client ID, and Scope), copy the Code Verifier, and send the request
-![OAuth2Debugger](oauth2debugger.png)
+![OAuth2Debugger](assets/oauth2debugger.png)
 2. You would be redirected to the authorization server to authenticate.
-![Authorization Server Page](auth-server-page.png)
+![Authorization Server Page](assets/auth-server-page.png)
 3. After success authentication, user is redirected back to the client (oauth2debugger) with the code
-![OAuth2DebuggerSuccess](oauthdebugger-success.png)
+![OAuth2DebuggerSuccess](assets/oauthdebugger-success.png)
 4. Using the client id & secret as basic auth, code_verifier and code, send a request to the token endpoint to get access, refresh and id token:
 - Request
 ```
