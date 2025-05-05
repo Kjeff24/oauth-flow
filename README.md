@@ -94,6 +94,28 @@ curl -L 'http://localhost:8080/oauth2/token' \
 }
 ```
 
+### Refresh Token
+Using the client id & secret as basic authentication and grant type `refresh_token`, send a request to the token endpoint to get access, refresh and id token:
+- Request:
+```
+curl -L 'http://localhost:8080/oauth2/token' \
+-H 'Content-Type: application/x-www-form-urlencoded' \
+-H 'Authorization: Basic ZGVtbzpzZWNyZXQ=' \
+-d 'grant_type=refresh_token' \
+-d 'refresh_token=your-refresh-token'
+```
+- Response:
+```json
+{
+    "access_token": "access-token-here",
+    "refresh_token": "refresh-token-here",
+    "scope": "openid",
+    "id_token": "id-token-here",
+    "token_type": "Bearer",
+    "expires_in": 1799
+}
+```
+
 ## RESOURCES
 - [Authorization Server](https://docs.spring.io/spring-authorization-server/reference/overview.html)
 - [OAuth2 Login](https://docs.spring.io/spring-security/reference/reactive/oauth2/login/index.html)
