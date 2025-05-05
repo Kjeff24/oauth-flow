@@ -53,7 +53,7 @@ AUTH_SERVER_HOST=http://docker.host.internal:8080
 ![Authorization Server Page](assets/auth-server-page.png)
 3. After success authentication, user is redirected back to the client (oauth2debugger) with the code
 ![OAuth2DebuggerSuccess](assets/oauthdebugger-success.png)
-4. Using the client id & secret as basic auth, code_verifier and code, send a request to the token endpoint to get access, refresh and id token:
+4. Using the client id & secret as basic authentication, grant_type, code_verifier and code, send a request to the token endpoint to get access, refresh and id token:
 - Request
 ```
 curl -L 'http://localhost:8080/oauth2/token' \
@@ -73,6 +73,24 @@ curl -L 'http://localhost:8080/oauth2/token' \
     "id_token": "id-token-here",
     "token_type": "Bearer",
     "expires_in": 1799
+}
+```
+
+### Client Credentials
+Using the client id & secret as basic authentication and grant type `client_credentials`, send a request to the token endpoint to get access token:
+- Request:
+```
+curl -L 'http://localhost:8080/oauth2/token' \
+-H 'Content-Type: application/x-www-form-urlencoded' \
+-H 'Authorization: Basic ZGVtbzpzZWNyZXQ=' \
+-d 'grant_type=client_credentials'
+```
+- Response:
+```
+{
+    "access_token": "access-token-here",
+    "token_type": "Bearer",
+    "expires_in": expiration-time-here
 }
 ```
 
